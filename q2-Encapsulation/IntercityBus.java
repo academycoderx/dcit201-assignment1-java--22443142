@@ -1,3 +1,7 @@
+// NAME: APPIAGYEI DAVID 
+// ID: 22443142
+// QUESTION 2
+
 public class IntercityBus extends Vehicle {
 
     private String company;
