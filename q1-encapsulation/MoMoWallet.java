@@ -1,5 +1,6 @@
 // NAME: APPIAGYEI DAVID 
 // ID: 22443142
+// QUESTION 1
 public class MomoWallet { 
 
     private String ownerName;
