@@ -1,3 +1,7 @@
+// NAME: APPIAGYEI DAVID 
+// ID: 22443142
+// QUESTION 4
+
 public class EmailNotification extends Notification implements Schedulable {
 
     public EmailNotification(String recipient, String message) {
