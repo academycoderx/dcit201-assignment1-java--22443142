@@ -1,3 +1,7 @@
+// NAME: APPIAGYEI DAVID 
+// ID: 22443142
+// QUESTION 3
+
 public class Intern extends Employee {
 
     public Intern(String name, String staffId) {
