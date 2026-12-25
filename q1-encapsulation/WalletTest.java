@@ -1,3 +1,7 @@
+// NAME: APPIAGYEI DAVID 
+// ID: 22443142
+// QUESTION 1
+
 public class WalletTest {
     
     public static void main(String[] args) {
