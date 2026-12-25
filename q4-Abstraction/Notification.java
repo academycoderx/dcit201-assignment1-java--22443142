@@ -1,3 +1,6 @@
+// NAME: APPIAGYEI DAVID 
+// ID: 22443142
+// QUESTION 4
 public abstract class Notification {
 
     private final String recipient;
