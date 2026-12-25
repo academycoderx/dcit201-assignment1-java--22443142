@@ -1,3 +1,7 @@
+// NAME: APPIAGYEI DAVID 
+// ID: 22443142
+// QUESTION 3
+
 public class Payroll {
 
     public static double totalPayroll(Employee[] staff) {
