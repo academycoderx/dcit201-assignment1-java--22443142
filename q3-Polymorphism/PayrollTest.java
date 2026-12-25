@@ -1,3 +1,7 @@
+// NAME: APPIAGYEI DAVID 
+// ID: 22443142
+// QUESTION 3
+
 public class PayrollTest {
 
     public static void main(String[] args) {
