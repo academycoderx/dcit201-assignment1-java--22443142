@@ -1,7 +1,8 @@
-// NAME: APPIAGYEI DAVID 
+// NAME: APPIAGYEI DAVID
 // ID: 22443142
 // QUESTION 1
-public class MomoWallet { 
+
+public class MomoWallet {
 
     private String ownerName;
     private final String phoneNumber;
@@ -12,63 +13,76 @@ public class MomoWallet {
     public static final double DAILY_LIMIT = 5000.0;
 
     public MomoWallet(String ownerName, String phoneNumber, String pin) {
+        if (phoneNumber == null || !phoneNumber.matches("0\\d{9}")) {
+            throw new IllegalArgumentException("Phone number must be 10 digits starting with 0");
+        }
+        if (!isValidPin(pin)) {
+            throw new IllegalArgumentException("PIN must be 4 digits");
+        }
         this.ownerName = ownerName;
-        this.balance = 0;
-
-        if ((this.phoneNumber.charAt(0) != "0" && this.phoneNumber.length() != 10) && this.pin.length() != 4) {
-            throw new IllegalArgumentException();
-        } else {
-            this.phoneNumber = phoneNumber;
-            this.pin = pin;
-        }
+        this.phoneNumber = phoneNumber;
+        this.pin = pin;
     }
 
-    boolean deposit(double amount) {
+    private static boolean isValidPin(String pin) {
+        return pin != null && pin.matches("\\d{4}");
+    }
+
+    public boolean deposit(double amount) {
         if (amount <= 0) {
-            System.err.println("Invalid amount to be deposited.");
+            System.out.println("Invalid amount to be deposited.");
             return false;
         }
-
-        this.balance += amount;
-    }
-
-    boolean withdraw(double amount, String pin) {
-
-        if (pin != this.pin) {
-            Sytem.err.println("Invalid pin number");
-            return false;
-        }
-
-        if (amount <= 0 || amount > this.balance) {
-            System.err.println("Invalid amount to withdraw");
-            return false;
-        }
-
-        if (amount > DAILY_LIMIT) {
-            System.err.println("Amount exceeds daily limit");
-            return false;
-        }
-
-        this.withdrawnToday = amount;
-        this.balance -= amount;
-        
+        balance += amount;
+        transactionCount++;
         return true;
     }
 
-
-    boolean transfer(MomoWallet to, double amount, String pin) {
-        if (to == null || pin != this.pin) {
-            System.err.println("Null receiver detected/Wrong pin input");
+    public boolean withdraw(double amount, String pin) {
+        if (!this.pin.equals(pin)) {
+            System.out.println("Invalid PIN.");
             return false;
         }
-
-        boolean withdrawFrom = this.withdraw(amount, pin);
-
-        if (withdrawFrom == true) {
-            amountWithdrawFrom = this.withdrawnToday;
-            to.deposit(amountWithdrawFrom);
-            this.transactionCount += 1;
-            to.transactionCount += 1;
+        if (amount <= 0 || amount > balance) {
+            System.out.println("Invalid amount to withdraw.");
+            return false;
         }
+        if (withdrawnToday + amount > DAILY_LIMIT) {
+            System.out.println("Amount exceeds daily limit.");
+            return false;
+        }
+        balance -= amount;
+        withdrawnToday += amount;
+        transactionCount++;
+        return true;
+    }
+
+    public boolean transfer(MomoWallet to, double amount, String pin) {
+        if (to == null || to == this) {
+            System.out.println("Invalid receiver.");
+            return false;
+        }
+        if (!withdraw(amount, pin)) {
+            return false;
+        }
+        return to.deposit(amount);
+    }
+
+    public boolean changePin(String oldPin, String newPin) {
+        if (!pin.equals(oldPin) || !isValidPin(newPin)) {
+            System.out.println("PIN not changed.");
+            return false;
+        }
+        pin = newPin;
+        return true;
+    }
+
+    public int getTransactionCount() {
+        return transactionCount;
+    }
+
+    @Override
+    public String toString() {
+        return "%s | %s | Balance: GHS %.2f".formatted(ownerName, phoneNumber, balance);
     }
 }
