@@ -1,1 +1,16 @@
+# Compiled Java files
 *.class
+
+# Log files & package files
+*.log
+*.jar
+*.war
+*.ear
+
+# VS Code settings
+.vscode/
+
+# OS-generated files (Windows & macOS)
+.DS_Store
+Thumbs.db
+desktop.ini
