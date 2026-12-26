@@ -1,9 +1,17 @@
-# dcit201-assignment1-java--22443142
 # DCIT 201 Assignment 1: Java OOP
 
 **Name:** Appiagyei David
 **ID:** 22443142
 
+## How to run
+Run each question from inside its own folder.
+
+| Folder | Commands |
+|---|---|
+| q1-encapsulation | `javac *.java` then `java WalletTest` |
+| q2-Encapsulation | `javac *.java` then `java VehicleTest` |
+| q3-Polymorphism | `javac *.java` then `java PayrollTest` |
+| q4-Abstraction | `javac *.java` then `java NotificationTest` |
 
 ## Question 1: Encapsulation
 `MomoWallet` has no `setBalance()` because the balance should only change through deposits, withdrawals and transfers, which apply the rules. It has no `getPin()` because outside code never needs to read the PIN; the wallet checks it itself.
@@ -19,7 +27,7 @@ Vehicle
     └── VipBus
 ```
 
-Overriding `getRegistrationNumber()` in `Taxi` gives:
+Expected error when overriding `getRegistrationNumber()` in `Taxi`:
 ```
 error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
   overridden method is final
@@ -34,7 +42,7 @@ The method is `final` in `Vehicle`, so subclasses inherit it but cannot replace 
 Each employee prints the correct role although the array is `Employee[]` because each element still refers to its own subclass object. `toString()` calls `getRole()`, which is resolved at run time.
 
 ## Question 4: Abstraction
-Writing `new Notification("a", "b")` in `main` gives:
+Expected error for `new Notification("a", "b")` in `main`:
 ```
 error: Notification is abstract; cannot be instantiated
 ```
@@ -43,4 +51,4 @@ A plain `Notification` is incomplete: `getChannel()`, `isValidRecipient()` and `
 `Notification` is an abstract class because all notifications share fields and the `send()` method. `Schedulable` is an interface because it is an optional ability: SMS and email can be scheduled, but push cannot.
 
 ## AI Usage
-Used Claude to check errors in some files 
+Claude identified errors,and helped in the README explanations
